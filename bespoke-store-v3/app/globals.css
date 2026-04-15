@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design System Keyframes ───────────────────────────── */
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background-color: #f9f9f9;
+    color: #1a1c1c;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Serif', serif;
+  }
+
+  ::selection {
+    background-color: rgba(115, 90, 58, 0.18);
+  }
+
+  /* Remove default focus outline; will apply custom per element */
+  *:focus {
+    outline: none;
+  }
+}
+
+/* ─── Components ─────────────────────────────────────────── */
+
+@layer components {
+  /* Material Symbols */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  /* Glassmorphism panel */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.70);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* Ambient editorial shadow */
+  .editorial-shadow {
+    box-shadow: 0 12px 40px rgba(26, 28, 28, 0.04);
+  }
+  .editorial-shadow-md {
+    box-shadow: 0 16px 48px rgba(26, 28, 28, 0.08);
+  }
+
+  /* Ghost border (accessibility fallback – 15% opacity) */
+  .ghost-border {
+    border: 1px solid rgba(199, 198, 202, 0.15);
+  }
+
+  /* Primary CTA – gradient engraved-metal effect */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-gradient-to-br from-primary to-primary-container text-on-primary px-10 py-4 rounded-xl text-xs font-label uppercase tracking-widest transition-all duration-300 active:scale-95 cursor-pointer;
+    box-shadow: 0 4px 20px rgba(26, 28, 28, 0.15);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(26, 28, 28, 0.22);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  /* Secondary ghost button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center text-primary px-10 py-4 rounded-xl text-xs font-label uppercase tracking-widest transition-all duration-300 hover:bg-surface-container-low active:scale-95 cursor-pointer;
+    border: 1px solid rgba(199, 198, 202, 0.30);
+  }
+
+  /* Underline-style input */
+  .input-underline {
+    @apply w-full bg-transparent border-b border-outline-variant py-2 font-body text-sm text-primary placeholder:text-outline-variant/50 transition-colors duration-200;
+  }
+  .input-underline:focus {
+    border-color: #735a3a;
+    border-bottom-width: 2px;
+  }
+
+  /* Product card */
+  .product-card {
+    @apply bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-500;
+    box-shadow: 0 4px 16px rgba(26, 28, 28, 0.03);
+  }
+  .product-card:hover {
+    box-shadow: 0 16px 48px rgba(26, 28, 28, 0.08);
+  }
+
+  /* Infinite marquee track */
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+
+  /* Section label (overline) */
+  .section-label {
+    @apply text-secondary font-label uppercase tracking-[0.2em] text-[10px] mb-3 block;
+  }
+
+  /* Spinner */
+  .spinner {
+    @apply w-8 h-8 rounded-full border-2 border-surface-container-high border-t-secondary;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────── */
+
+@layer utilities {
+  /* Tight editorial tracking for large headings */
+  .tracking-editorial {
+    letter-spacing: -0.02em;
+  }
+
+  /* Boutique all-caps label spacing */
+  .tracking-boutique {
+    letter-spacing: 0.10em;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease both;
+  }
+  .animate-marquee {
+    animation: marquee 26s linear infinite;
+  }
+
+  .anim-delay-100 { animation-delay: 100ms; }
+  .anim-delay-200 { animation-delay: 200ms; }
+  .anim-delay-300 { animation-delay: 300ms; }
+  .anim-delay-400 { animation-delay: 400ms; }
+  .anim-delay-500 { animation-delay: 500ms; }
+  .anim-delay-600 { animation-delay: 600ms; }
+}
+
+/* ─── Range Input Styling (Personalization Sliders) ────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #735a3a;
+  cursor: grab;
+  box-shadow: 0 2px 6px rgba(115, 90, 58, 0.35);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(115, 90, 58, 0.5);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #735a3a;
+  cursor: grab;
+  border: none;
+  box-shadow: 0 2px 6px rgba(115, 90, 58, 0.35);
+}
